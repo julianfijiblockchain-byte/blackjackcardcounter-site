@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E5A3A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Privacy and cookies · Blackjack Live Card Counter</title>
+<meta name="description" content="What blackjackcardcounter.live and the program keep about you, which cookies the site uses and how to turn them off.">
+<link rel="canonical" href="https://blackjackcardcounter.live/privacy/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Same felt, type and scale unit as the home page */
+:root{--felt:#0E5A3A;--felt2:#0A4630;--felt3:#147049;--cream:#F7F4EC;--ink:#0F1110;--mint:#5BE3A4;--warn:#FFB4A6;
+  --u:calc(min(100vw, 2000px) / 1600);--pad:clamp(18px,3vw,60px);--ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--trk:calc(-.035em + 1.2px)}
+html[lang=zh]{--trk:.02em}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--felt)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font-family:var(--font);line-height:1.45;color:var(--cream);
+  background:radial-gradient(120% 95% at 50% 115%,var(--felt3),var(--felt) 55%,var(--felt2)) fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nav{flex:none;height:max(56px,calc(72 * var(--u)));padding:0 var(--pad);display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(247,244,236,.3)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.01em;white-space:nowrap;text-decoration:none}
+.brand i{font-style:normal;font-size:22px;line-height:1}
+.back{margin-left:auto;font-weight:800;text-transform:uppercase;font-size:clamp(12px,calc(15 * var(--u)),17px);letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:5px}
+main{flex:1;display:grid;justify-items:center;padding:clamp(36px,calc(64 * var(--u)),96px) var(--pad) clamp(56px,calc(96 * var(--u)),130px)}
+.wrap{width:min(100%,max(720px,calc(1180 * var(--u))))}
+.title{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:var(--trk);font-size:clamp(38px,calc(96 * var(--u)),130px)}
+.title span{display:block;text-wrap:balance}
+.title .o{filter:url(#ring)}
+.lead{margin-top:clamp(16px,calc(26 * var(--u)),34px);font-size:clamp(17px,calc(22 * var(--u)),26px);font-weight:500;max-width:34em;text-wrap:pretty}
+.rows{margin-top:clamp(34px,calc(58 * var(--u)),80px)}
+.rows section{display:grid;gap:clamp(8px,calc(12 * var(--u)),16px);padding:clamp(22px,calc(32 * var(--u)),42px) 0;border-top:1px solid rgba(247,244,236,.3)}
+.rows h2{font-size:clamp(12px,calc(14 * var(--u)),17px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);padding-top:.35em}
+html[lang=zh] .rows h2{letter-spacing:.06em}
+.rows .txt{display:grid;gap:clamp(10px,calc(14 * var(--u)),18px);max-width:42em;font-size:clamp(16px,calc(19 * var(--u)),23px);line-height:1.5;text-wrap:pretty}
+.rows b{font-weight:800}
+.ads{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:clamp(14px,calc(18 * var(--u)),24px) clamp(16px,calc(22 * var(--u)),28px);border-radius:clamp(12px,calc(16 * var(--u)),20px);background:var(--ink)}
+.ads span{font-weight:700}
+.ads button{margin-left:auto;min-height:44px;padding:0 1.2em;border-radius:10px;background:var(--cream);color:var(--ink);font-weight:800}
+.small{font-size:clamp(13px,calc(15 * var(--u)),17px);color:rgba(247,244,236,.8)}
+.rows + .small{padding-top:clamp(22px,calc(32 * var(--u)),42px);border-top:1px solid rgba(247,244,236,.3)}
+@media (min-width:900px){.rows section{grid-template-columns:minmax(0,.36fr) minmax(0,1fr);gap:clamp(24px,calc(40 * var(--u)),56px)}}
+@media (max-width:700px){.title{font-size:10vw}}
+@media (max-width:560px){.back{display:none}.ads button{margin-left:0}}
+</style>
+<!-- Ad measurement (Meta pixel): only with the visitor's say. See /consent.js -->
+<script src="/consent.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
+<header class="nav"><a class="brand" id="brand" href="../"><i>♠</i>Blackjack Live Card Counter</a><a class="back" id="back" href="../">Back to the site</a></header>
+<main>
+<div class="wrap">
+  <h1 class="title"><span id="t1">Privacy</span><span class="o" id="t2">and cookies.</span></h1>
+  <p class="lead" id="lead">What this site and the program keep about you, and who else is involved.</p>
+  <div class="rows">
+    <section>
+      <h2 id="h-app">The program</h2>
+      <div class="txt" id="x-app">
+        <p>It runs on your computer. It reads the table from your screen there and sends nothing about you or your game to us or to anyone else.</p>
+        <p>It uses the internet for two things: to install what it needs the first time, and to look for updates, which it downloads from GitHub.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="h-buy">Buying</h2>
+      <div class="txt" id="x-buy">
+        <p>You pay on Digistore24, the reseller of this product. Digistore24 collects your name, email, country and payment details and is responsible for them: read <a href="https://www.digistore24.com/page/privacy" target="_blank" rel="noopener">Digistore24's privacy policy</a>.</p>
+        <p>We never see your card. As the vendor we can see your name, email and country in Digistore24's records, and we use them only to help you with your purchase.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="h-dl">Your download</h2>
+      <div class="txt" id="x-dl">
+        <p>Our download server keeps your order number, the amount, the dates and whether it was paid. It does not keep your name, your email or your card.</p>
+        <p>To tie the download to you, this browser stores your order number and a random id. They stay in the browser's storage; they are not cookies.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="h-ck">Cookies and measurement</h2>
+      <div class="txt">
+        <p id="x-meta"><b>Meta pixel.</b> It tells Meta (Facebook and Instagram) that someone visited this site, started a purchase or bought, so we can measure our ads. It sets a cookie called _fbp and sends Meta your IP address and browser details. In Europe and the UK it loads only if you accept. Wherever you are, you decide here:</p>
+        <div class="ads"><span id="ads-state" aria-live="polite">&nbsp;</span><button type="button" id="ads-btn">&nbsp;</button></div>
+        <p id="x-cf"><b>Cloudflare Web Analytics.</b> It counts visits to the home page. It uses no cookies and does not identify you.</p>
+        <p id="x-lang"><b>Language.</b> Your language choice is saved in this browser.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="h-co">Other companies</h2>
+      <div class="txt" id="x-co">
+        <p>GitHub hosts this site, Cloudflare runs the download server, Google serves the font, and Digistore24 serves its seal and the order form. Each one receives your IP address when your browser loads its part, as on any website.</p>
+      </div>
+    </section>
+    <section>
+      <h2 id="h-you">Your choices</h2>
+      <div class="txt" id="x-you">
+        <p>Clearing this site's data in your browser removes everything it stored there.</p>
+        <p>For the data of your purchase, or for a refund, use the support contact on your Digistore24 receipt or write to Digistore24.</p>
+        <p>If you are in the EU or the UK you can ask to see, correct or delete your data, and you can complain to your data protection authority.</p>
+        <p>This site and the program are for adults, 18 or older.</p>
+      </div>
+    </section>
+  </div>
+  <p class="small" id="upd">Updated on December 30, 2026.</p>
+</div>
+</main>
+<script>
+(() => {
+  const q = new URLSearchParams(location.search);
+  const LANGS = ['en', 'es', 'zh'];
+  let lang = q.get('lang');
+  if (!LANGS.includes(lang)) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+  if (!LANGS.includes(lang)) { const n = (navigator.language || '').toLowerCase(); lang = n.startsWith('es') ? 'es' : n.startsWith('zh') ? 'zh' : 'en'; }
+  const t = (en, es, zh) => lang === 'es' ? es : lang === 'zh' ? zh : en;
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = lang;
+  $('brand').href = $('back').href = '../?lang=' + lang;
+  const DS = '<a href="https://www.digistore24.com/page/privacy" target="_blank" rel="noopener">';
+  // English is in the HTML above; these are the same texts in Spanish and Chinese
+  const TEXT = {
+    es: {
+      title: 'Privacidad y cookies · Blackjack Live Card Counter',
+      desc: 'Qué guardan sobre ti blackjackcardcounter.live y el programa, qué cookies usa el sitio y cómo desactivarlas.',
+      back: 'Volver al sitio', t1: 'Privacidad', t2: 'y cookies.',
+      lead: 'Qué guardan sobre ti este sitio y el programa, y quién más participa.',
+      'h-app': 'El programa',
+      'x-app': '<p>Funciona en tu computadora. Lee la mesa desde tu pantalla ahí mismo y no envía nada sobre ti ni sobre tu juego, ni a nosotros ni a nadie más.</p>'
+        + '<p>Usa internet para dos cosas: instalar lo que necesita la primera vez y buscar actualizaciones, que descarga de GitHub.</p>',
+      'h-buy': 'La compra',
+      'x-buy': '<p>Pagas en Digistore24, el revendedor de este producto. Digistore24 recoge tu nombre, correo, país y datos de pago y es responsable de ellos: lee ' + DS + 'la política de privacidad de Digistore24</a>.</p>'
+        + '<p>Nunca vemos tu tarjeta. Como vendedor podemos ver tu nombre, correo y país en los registros de Digistore24, y los usamos solo para ayudarte con tu compra.</p>',
+      'h-dl': 'Tu descarga',
+      'x-dl': '<p>Nuestro servidor de descarga guarda tu número de orden, el importe, las fechas y si se pagó. No guarda tu nombre, tu correo ni tu tarjeta.</p>'
+        + '<p>Para vincular la descarga contigo, este navegador guarda tu número de orden y un identificador al azar. Quedan en el almacenamiento del navegador; no son cookies.</p>',
+      'h-ck': 'Cookies y medición',
+      'x-meta': '<b>Píxel de Meta.</b> Le avisa a Meta (Facebook e Instagram) que alguien visitó este sitio, empezó una compra o compró, para que podamos medir nuestros anuncios. Pone una cookie llamada _fbp y le envía a Meta tu dirección IP y datos de tu navegador. En Europa y el Reino Unido solo se carga si aceptas. Estés donde estés, lo decides aquí:',
+      'x-cf': '<b>Cloudflare Web Analytics.</b> Cuenta las visitas a la página principal. No usa cookies y no te identifica.',
+      'x-lang': '<b>Idioma.</b> El idioma que eliges se guarda en este navegador.',
+      'h-co': 'Otras empresas',
+      'x-co': '<p>GitHub aloja este sitio, Cloudflare hace funcionar el servidor de descarga, Google sirve la tipografía y Digistore24 sirve su sello y el formulario de pago. Cada una recibe tu dirección IP cuando tu navegador carga su parte, como en cualquier sitio web.</p>',
+      'h-you': 'Tus opciones',
+      'x-you': '<p>Si borras los datos de este sitio en tu navegador, se elimina todo lo que guardó ahí.</p>'
+        + '<p>Por los datos de tu compra, o por un reembolso, usa el contacto de soporte de tu recibo de Digistore24 o escribe a Digistore24.</p>'
+        + '<p>Si estás en la UE o en el Reino Unido puedes pedir ver, corregir o borrar tus datos, y puedes reclamar ante tu autoridad de protección de datos.</p>'
+        + '<p>Este sitio y el programa son para mayores de 18 años.</p>',
+      upd: 'Actualizado el 30 de diciembre de 2026.'
+    },
+    zh: {
+      title: '隐私与 Cookie · Blackjack Live Card Counter',
+      desc: 'blackjackcardcounter.live 和本程序会保存哪些关于你的信息、网站使用哪些 Cookie，以及如何关闭。',
+      back: '返回网站', t1: '隐私', t2: '与 Cookie。',
+      lead: '本网站和本程序会保存哪些关于你的信息，以及还有谁参与其中。',
+      'h-app': '程序',
+      'x-app': '<p>程序在你的电脑上运行。它在本地读取屏幕上的牌桌，不会把任何关于你或你的牌局的信息发送给我们或其他任何人。</p>'
+        + '<p>它只在两种情况下联网：首次运行时安装所需组件，以及检查更新（更新从 GitHub 下载）。</p>',
+      'h-buy': '购买',
+      'x-buy': '<p>你在本产品的经销商 Digistore24 付款。Digistore24 会收集你的姓名、邮箱、国家和付款信息，并对这些信息负责：请阅读' + DS + 'Digistore24 的隐私政策</a>。</p>'
+        + '<p>我们永远看不到你的银行卡。作为卖家，我们可以在 Digistore24 的记录中看到你的姓名、邮箱和国家，仅用于为你的购买提供帮助。</p>',
+      'h-dl': '你的下载',
+      'x-dl': '<p>我们的下载服务器会保存你的订单号、金额、日期以及是否已付款。它不保存你的姓名、邮箱或银行卡。</p>'
+        + '<p>为了把下载与你绑定，此浏览器会保存你的订单号和一个随机编号。它们保存在浏览器的存储中，不是 Cookie。</p>',
+      'h-ck': 'Cookie 与统计',
+      'x-meta': '<b>Meta 像素。</b>它会告诉 Meta（Facebook 和 Instagram）有人访问了本网站、开始购买或完成购买，以便我们衡量广告效果。它会设置名为 _fbp 的 Cookie，并把你的 IP 地址和浏览器信息发送给 Meta。在欧洲和英国，只有你同意后才会加载。无论你在哪里，都可以在这里决定：',
+      'x-cf': '<b>Cloudflare Web Analytics。</b>统计首页的访问量。不使用 Cookie，也不会识别你的身份。',
+      'x-lang': '<b>语言。</b>你选择的语言保存在此浏览器中。',
+      'h-co': '其他公司',
+      'x-co': '<p>GitHub 托管本网站，Cloudflare 运行下载服务器，Google 提供字体，Digistore24 提供其认证标志和付款表单。当你的浏览器加载各自的内容时，它们都会收到你的 IP 地址，与访问任何网站时一样。</p>',
+      'h-you': '你的选择',
+      'x-you': '<p>在浏览器中清除本网站的数据，即可删除它保存的全部内容。</p>'
+        + '<p>如需了解购买数据或申请退款，请使用 Digistore24 收据上的客服联系方式，或直接联系 Digistore24。</p>'
+        + '<p>如果你在欧盟或英国，你可以要求查看、更正或删除你的数据，也可以向当地数据保护机构投诉。</p>'
+        + '<p>本网站和本程序仅面向 18 岁及以上的成年人。</p>',
+      upd: '更新于 2026 年 12 月 30 日。'
+    }
+  }[lang];
+  if (TEXT) {
+    document.title = TEXT.title;
+    const md = document.querySelector('meta[name=description]'); if (md) md.content = TEXT.desc;
+    for (const k in TEXT) { const el = $(k); if (el) el.innerHTML = TEXT[k]; }
+  }
+
+  // The switch for ad measurement. consent.js keeps the choice and loads or stops the pixel.
+  const state = $('ads-state'), btn = $('ads-btn');
+  const paint = () => {
+    const on = !!window.Consent && Consent.state() === 'on';
+    state.textContent = on
+      ? t('Ad measurement is on in this browser.', 'La medición de anuncios está activada en este navegador.', '此浏览器已开启广告统计。')
+      : t('Ad measurement is off in this browser.', 'La medición de anuncios está desactivada en este navegador.', '此浏览器已关闭广告统计。');
+    btn.textContent = on ? t('Turn off', 'Desactivar', '关闭') : t('Turn on', 'Activar', '开启');
+  };
+  btn.addEventListener('click', () => { if (window.Consent) Consent.set(Consent.state() !== 'on'); });
+  document.addEventListener('consentchange', paint);
+  paint();
+})();
+</script>
+</body>
+</html>

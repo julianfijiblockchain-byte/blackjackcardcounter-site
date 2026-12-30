@@ -3,41 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-!function (w, d, s, u, n, a, b) {
-  if (w[n]) return;
-  a = w[n] = {
-    q: [],
-    t: +new Date,
-    s: [],
-    o: u,
-    track: function () {
-      a.q.push([+new Date].concat([].slice.call(arguments)));
-    },
-    setScope: function () {
-      a.s = [].slice.call(arguments).filter(function (x) {
-        return typeof x === "string";
-      });
-      a.q.push([+new Date, "setScope"].concat(a.s));
-    },
-    scope: function () {
-      var c = [].slice.call(arguments);
-      return {
-        track: function () {
-          a.q.push([+new Date].concat([].slice.call(arguments)).concat([{ __scope: c }]));
-        }
-      };
-    }
-  };
-  b = d.createElement(s);
-  b.async = 1;
-  b.src = u + "/s.js";
-  d.getElementsByTagName(s)[0].parentNode.insertBefore(b, d.getElementsByTagName(s)[0]);
-}(window, document, "script", "https://t.whop.tw", "whop");
-
-whop.setScope("biz_iN4axUEFahQ9sF");
-whop.track("page");
-</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Thanks · Blackjack Live Card Counter</title>
@@ -99,26 +64,14 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:rgba
 @media (max-width:700px){.title{font-size:8vw}}
 @media (max-width:560px){.back{display:none}}
 </style>
-<!-- Meta Pixel Code -->
+<!-- Ad measurement (Meta pixel): only with the visitor's say. See /consent.js and /privacy/ -->
+<script src="/consent.js"></script>
 <script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2394517108026020');
-fbq('track', 'PageView');
+// purchases made on Whop came back with ?payment_id=pay_...&status=success
 (function(){try{var q=new URLSearchParams(location.search),p=q.get('payment_id')||q.get('payment')||'';
 if(/^pay_[A-Za-z0-9]+$/.test(p)&&(!q.get('status')||q.get('status')==='success')){
-fbq('track','Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter'},{eventID:p});}}catch(e){}})();
+px('Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter'},{eventID:p});}}catch(e){}})();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2394517108026020&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
@@ -256,9 +209,10 @@ src="https://www.facebook.com/tr?id=2394517108026020&ev=PageView&noscript=1"
         badge();
       }
       try {
-        if (window.fbq && !localStorage.getItem('px_' + order)) {
-          fbq('track', 'Purchase', { value: price, currency: 'USD', content_name: 'Blackjack Live Card Counter' }, { eventID: order });
-          localStorage.setItem('px_' + order, '1');
+        // told to Meta once per purchase, and only if the visitor allows ad measurement
+        if (window.px && !localStorage.getItem('px_' + order)) {
+          px('Purchase', { value: price, currency: 'USD', content_name: 'Blackjack Live Card Counter' }, { eventID: order },
+            () => { try { localStorage.setItem('px_' + order, '1'); } catch (e) {} });
         }
       } catch (e) {}
       return ready(dlUrl, fresh || waited);

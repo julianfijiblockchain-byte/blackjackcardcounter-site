@@ -73,20 +73,9 @@ form button[aria-busy=true]{opacity:.6;cursor:progress}
 @media (max-width:700px){.title{font-size:7.4vw}}
 @media (max-width:560px){.back{display:none}}
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2394517108026020');
-fbq('track', 'PageView');
-</script>
-<!-- End Meta Pixel Code -->
+<!-- Ad measurement (Meta pixel): only with the visitor's say. See /consent.js and /privacy/.
+     No notice here: this page leaves for the order form right away. -->
+<script src="/consent.js" data-notice="off"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
@@ -147,7 +136,7 @@ fbq('track', 'PageView');
       localStorage.setItem('order_' + PRODUCT, j.order); localStorage.setItem('np_' + PRODUCT, '');
       localStorage.setItem('payurl_' + PRODUCT, j.order + ' ' + j.pay_url);
     } catch (x) {}
-    try { if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Blackjack Live Card Counter' }); } catch (x) {}
+    try { if (window.px) px('InitiateCheckout', { content_name: 'Blackjack Live Card Counter' }); } catch (x) {}
   };
   const create = async extra => {
     let r = null, j = null;

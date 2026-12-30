@@ -3,41 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>
-!function (w, d, s, u, n, a, b) {
-  if (w[n]) return;
-  a = w[n] = {
-    q: [],
-    t: +new Date,
-    s: [],
-    o: u,
-    track: function () {
-      a.q.push([+new Date].concat([].slice.call(arguments)));
-    },
-    setScope: function () {
-      a.s = [].slice.call(arguments).filter(function (x) {
-        return typeof x === "string";
-      });
-      a.q.push([+new Date, "setScope"].concat(a.s));
-    },
-    scope: function () {
-      var c = [].slice.call(arguments);
-      return {
-        track: function () {
-          a.q.push([+new Date].concat([].slice.call(arguments)).concat([{ __scope: c }]));
-        }
-      };
-    }
-  };
-  b = d.createElement(s);
-  b.async = 1;
-  b.src = u + "/s.js";
-  d.getElementsByTagName(s)[0].parentNode.insertBefore(b, d.getElementsByTagName(s)[0]);
-}(window, document, "script", "https://t.whop.tw", "whop");
-
-whop.setScope("biz_iN4axUEFahQ9sF");
-whop.track("page");
-</script>
 <meta name="theme-color" content="#0E5A3A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Blackjack Live Card Counter: card counting software for $20</title>
@@ -412,23 +377,8 @@ html[lang=zh] .langnote .zh{display:inline}
 @keyframes langnoteIn{from{opacity:0;transform:translateY(5px)}}
 @media (prefers-reduced-motion:reduce){html[lang=zh] .langnote{animation:none}}
 </style>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2394517108026020');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2394517108026020&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<!-- Ad measurement (Meta pixel): only with the visitor's say. See /consent.js and /privacy/ -->
+<script src="/consent.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter><filter id="ringHero" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2.5" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
@@ -641,6 +591,7 @@ src="https://www.facebook.com/tr?id=2394517108026020&ev=PageView&noscript=1"
     <p>This is an independent product, not affiliated with, endorsed by, or connected to any casino or game provider. Some casinos prohibit assistance software; check the terms of the site you play on.</p>
     <p>If gambling stops being fun, get free, confidential help at <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a>.</p>
     <p>Payments and refunds are handled by Digistore24, the reseller of this product.</p>
+    <p><a href="privacy/" data-xlink="privacy/">Privacy and cookies</a></p>
     <p>© <span id="yr"></span> Blackjack Live Card Counter</p>
   </div>
 </footer>
@@ -716,6 +667,7 @@ const I18N_ES = {
   [`The count, the best play and the best bet, for one payment.`]: `El conteo, la mejor jugada y la mejor apuesta, por un solo pago.`,
   [`Dragon Tiger Live Card Counter gives the exact odds of every bet in every round. It is free.`]: `Dragon Tiger Live Card Counter da las probabilidades exactas de cada apuesta en cada ronda. Es gratis.`,
   [`Payments and refunds are handled by Digistore24, the reseller of this product.`]: `Los pagos y las devoluciones los gestiona Digistore24, el revendedor de este producto.`,
+  [`Privacy and cookies`]: `Privacidad y cookies`,
   [`No subscription and no paid version. Download it and it's yours.`]: `Sin suscripción ni versión de pago. Lo descargas y es tuyo.`,
   [`The full software, with no locked features.`]: `El software completo, sin funciones bloqueadas.`,
   [`Session plan & stop-loss`]: `Plan de sesión y stop loss`,
@@ -904,6 +856,7 @@ const I18N_ZH = {
   [`The count, the best play and the best bet, for one payment.`]: `计数、最佳打法和最佳下注，只需付款一次。`,
   [`Dragon Tiger Live Card Counter gives the exact odds of every bet in every round. It is free.`]: `Dragon Tiger Live Card Counter 给出每一轮每种下注的精确概率。免费。`,
   [`Payments and refunds are handled by Digistore24, the reseller of this product.`]: `付款和退款由本产品的经销商 Digistore24 处理。`,
+  [`Privacy and cookies`]: `隐私与 Cookie`,
   [`No subscription and no paid version. Download it and it's yours.`]: `无订阅，也没有付费版。下载即可，归你所有。`,
   [`The full software, with no locked features.`]: `完整软件，没有任何功能被锁定。`,
   [`Session plan & stop-loss`]: `对局计划和止损`,
