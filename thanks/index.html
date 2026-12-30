@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+!function (w, d, s, u, n, a, b) {
+  if (w[n]) return;
+  a = w[n] = {
+    q: [],
+    t: +new Date,
+    s: [],
+    o: u,
+    track: function () {
+      a.q.push([+new Date].concat([].slice.call(arguments)));
+    },
+    setScope: function () {
+      a.s = [].slice.call(arguments).filter(function (x) {
+        return typeof x === "string";
+      });
+      a.q.push([+new Date, "setScope"].concat(a.s));
+    },
+    scope: function () {
+      var c = [].slice.call(arguments);
+      return {
+        track: function () {
+          a.q.push([+new Date].concat([].slice.call(arguments)).concat([{ __scope: c }]));
+        }
+      };
+    }
+  };
+  b = d.createElement(s);
+  b.async = 1;
+  b.src = u + "/s.js";
+  d.getElementsByTagName(s)[0].parentNode.insertBefore(b, d.getElementsByTagName(s)[0]);
+}(window, document, "script", "https://t.whop.tw", "whop");
+
+whop.setScope("biz_iN4axUEFahQ9sF");
+whop.track("page");
+</script>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Thanks · Blackjack Live Card Counter</title>
+<link rel="preconnect" href="https://card-counter-download.card-counter-download.workers.dev" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Same felt, type and scale unit as the home page */
+:root{--felt:#0E5A3A;--felt2:#0A4630;--felt3:#147049;--cream:#F7F4EC;--ink:#0F1110;--mint:#5BE3A4;--warn:#FFB4A6;
+  --u:calc(min(100vw, 2000px) / 1600);--pad:clamp(18px,3vw,60px);--ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--trk:calc(-.035em + 1.2px)}
+html[lang=zh]{--trk:.02em}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--felt)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font-family:var(--font);line-height:1.45;color:var(--cream);
+  background:radial-gradient(120% 95% at 50% 115%,var(--felt3),var(--felt) 55%,var(--felt2)) fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.nav{flex:none;height:max(56px,calc(72 * var(--u)));padding:0 var(--pad);display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(247,244,236,.3)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.01em;white-space:nowrap;text-decoration:none}
+.brand i{font-style:normal;font-size:22px;line-height:1}
+.back{margin-left:auto;font-weight:800;text-transform:uppercase;font-size:clamp(12px,calc(15 * var(--u)),17px);letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:5px}
+main{flex:1;display:grid;place-items:center;padding:clamp(36px,calc(64 * var(--u)),96px) var(--pad)}
+.title{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:var(--trk)}
+.title span{display:block;text-wrap:balance}
+.title .o{filter:url(#ring)}
+.lead{margin-top:clamp(16px,calc(26 * var(--u)),34px);font-size:clamp(16px,calc(22 * var(--u)),25px);font-weight:500;text-wrap:pretty}
+.lead a{text-underline-offset:4px}
+.btn{position:relative;display:inline-flex;align-items:center;height:var(--bh);padding:0 calc(var(--bh) + 12px) 0 clamp(22px,calc(28 * var(--u)),34px);border-radius:999px;background:var(--cream);color:var(--ink);
+  font-weight:900;font-size:clamp(16px,calc(18 * var(--u)),21px);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:transform .4s var(--ease),opacity .2s;--bh:clamp(54px,calc(62 * var(--u)),74px)}
+.btn .ab{position:absolute;right:6px;top:6px;bottom:6px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--cream);transition:transform .45s var(--ease)}
+.btn .ab svg{width:38%;height:38%}
+.btn:hover{transform:translateY(-2px)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .ab svg{display:none}
+.btn[aria-busy=true] .ab::after{content:"";width:42%;aspect-ratio:1;border-radius:50%;border:2.5px solid rgba(247,244,236,.3);border-top-color:var(--cream);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.small{font-size:clamp(13px,calc(15 * var(--u)),17px);color:rgba(247,244,236,.8);text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn[aria-busy=true] .ab::after{animation-duration:2.4s}}
+.grid{width:min(100%,max(720px,calc(1380 * var(--u))));display:grid;gap:clamp(34px,calc(76 * var(--u)),104px);align-items:center}
+.title{font-size:clamp(30px,calc(68 * var(--u)),92px)}
+.acts{margin-top:clamp(22px,calc(34 * var(--u)),44px);display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.pay{font-weight:800;font-size:clamp(15px,calc(17 * var(--u)),19px);text-underline-offset:5px}
+.say .small{margin-top:clamp(20px,calc(30 * var(--u)),38px);max-width:52ch}
+.say .small + .small{margin-top:8px}
+.steps{padding:clamp(22px,calc(38 * var(--u)),50px);border-radius:clamp(14px,calc(20 * var(--u)),26px);background:var(--ink)}
+.steps h2{font-size:clamp(12px,calc(14 * var(--u)),16px);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint);margin-bottom:clamp(14px,calc(20 * var(--u)),26px)}
+.steps ol{list-style:none;counter-reset:s;display:grid;gap:clamp(12px,calc(18 * var(--u)),24px)}
+.steps li{counter-increment:s;position:relative;padding-left:2.1em;font-size:clamp(15px,calc(19 * var(--u)),22px);line-height:1.4}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.08em;font-weight:900;font-size:1.45em;line-height:1.1;color:var(--mint)}
+.steps b{font-weight:800}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:rgba(247,244,236,.12);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
+@media (min-width:1000px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+@media (max-width:700px){.title{font-size:8vw}}
+@media (max-width:560px){.back{display:none}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2394517108026020');
+fbq('track', 'PageView');
+(function(){try{var q=new URLSearchParams(location.search),p=q.get('payment_id')||q.get('payment')||'';
+if(/^pay_[A-Za-z0-9]+$/.test(p)&&(!q.get('status')||q.get('status')==='success')){
+fbq('track','Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter'},{eventID:p});}}catch(e){}})();
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2394517108026020&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
+<header class="nav"><a class="brand" href="../"><i>♠</i>Blackjack Live Card Counter</a><a class="back" id="back" href="../">Back to the site</a></header>
+<main>
+<div class="grid">
+  <section class="say">
+    <h1 class="title" id="title"><span id="t1">One moment…</span><span class="o" id="t2" hidden></span></h1>
+    <p class="lead" id="lead">&nbsp;</p>
+    <div class="acts">
+      <a class="btn" id="dl" href="#" aria-disabled="true"><span id="dltxt">Download the software</span><span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+      <a class="pay" id="pay" href="#" target="_blank" rel="noopener" hidden>Open the payment page</a>
+    </div>
+    <p class="small" id="debit" hidden>The debit will be performed by Digistore24.com.</p>
+    <p class="small" id="foot">Your purchase is linked to this browser: bookmark this page to download again here (up to 5 times). Windows 10/11.</p>
+  </section>
+  <section class="steps">
+    <h2 id="sh">How to install</h2>
+    <ol id="sl">
+      <li>Right-click the downloaded zip and choose <b>Extract All</b>.</li>
+      <li>Open the folder and double-click <code>Launch Blackjack Card Counter.bat</code>.</li>
+      <li>The first time it installs what it needs: a couple of minutes, with internet. After that it opens right away.</li>
+      <li>If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.</li>
+    </ol>
+  </section>
+</div>
+</main>
+<script>
+(() => {
+  const API = "https://card-counter-download.card-counter-download.workers.dev", PRODUCT = "bj";
+  const q = new URLSearchParams(location.search);
+  const LANGS = ['en', 'es', 'zh'];
+  let lang = q.get('lang');
+  if (!LANGS.includes(lang)) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+  if (!LANGS.includes(lang)) { const n = (navigator.language || '').toLowerCase(); lang = n.startsWith('es') ? 'es' : n.startsWith('zh') ? 'zh' : 'en'; }
+  const t = (en, es, zh) => lang === 'es' ? es : lang === 'zh' ? zh : en;
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = lang;
+  // the title is two lines, like the titles of the home page: the second one in outline
+  const title = (a, b) => { $('t1').textContent = a; $('t2').textContent = b || ''; $('t2').hidden = !b; };
+  title(t('One moment…', 'Un momento…', '请稍候…'));
+  $('back').textContent = t('Back to the site', 'Volver al sitio', '返回网站');
+  if (lang === 'es') {
+    $('dltxt').textContent = 'Descargar el software';
+    $('sh').textContent = 'Cómo instalar';
+    $('sl').innerHTML = '<li>Haz clic derecho en el zip descargado y elige <b>Extraer todo</b>.</li>'
+      + '<li>Abre la carpeta y haz doble clic en <code>Launch Blackjack Card Counter.bat</code>.</li>'
+      + '<li>La primera vez instala lo necesario: un par de minutos, con internet. Después abre al instante.</li>'
+      + '<li>Si Windows muestra “Windows protegió su PC”, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</li>';
+    $('foot').innerHTML = 'Tu compra queda vinculada a este navegador: guarda esta página en favoritos para volver a descargar aquí (hasta 5 veces). Windows 10/11.';
+  } else if (lang === 'zh') {
+    $('dltxt').textContent = '下载软件';
+    $('sh').textContent = '安装方法';
+    $('sl').innerHTML = '<li>右键点击下载的 zip，选择<b>全部解压缩</b>。</li>'
+      + '<li>打开文件夹，双击 <code>Launch Blackjack Card Counter.bat</code>。</li>'
+      + '<li>首次运行会安装所需组件：需要几分钟并联网。之后即可直接打开。</li>'
+      + '<li>如果 Windows 显示“Windows 已保护你的电脑”，请点击<b>更多信息</b>，然后点击<b>仍要运行</b>。</li>';
+    $('foot').innerHTML = '你的购买已绑定到此浏览器：将本页加入书签，即可在这里再次下载（最多 5 次）。Windows 10/11。';
+  }
+  // a private random id for this browser: the first download locks the purchase to it,
+  // so a copied link doesn't work anywhere else
+  const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');
+  let dev = '';
+  try { dev = localStorage.getItem('dl_device') || ''; if (!/^[a-f0-9]{32}$/.test(dev)) { dev = newId(); localStorage.setItem('dl_device', dev); } } catch (e) { dev = newId(); }
+  const btn = $('dl');
+  let badged = false;
+  const badge = () => {
+    if (badged) return; badged = true;
+    const s = document.createElement('script');
+    s.src = 'https://www.digistore24.com/trusted-badge/50951/uX77U0xiL715X8W/thankyoupage';
+    document.body.appendChild(s);
+  };
+  const ready = (url, fresh) => {
+    $('pay').hidden = true;
+    btn.href = url + '&lang=' + lang; btn.removeAttribute('aria-disabled');
+    if (fresh) {
+      title(t('Thanks!', '¡Gracias!', '谢谢！'), t('Your download is starting.', 'Tu descarga está empezando.', '下载即将开始。'));
+      $('lead').textContent = t("If it doesn't start in a few seconds, press the button.", 'Si no empieza en unos segundos, toca el botón.', '如果几秒钟后还没开始，请点击按钮。');
+      setTimeout(() => { location.href = url + '&lang=' + lang; }, 700);
+    } else {
+      title(t('Your download', 'Tu descarga', '你的下载'), t('is ready.', 'está lista.', '已就绪。'));
+      $('lead').textContent = t('Press the button to download again.', 'Toca el botón para descargar de nuevo.', '点击按钮再次下载。');
+    }
+  };
+  const notFound = () => {
+    $('pay').hidden = true;
+    title(t("We can't find", 'No encontramos', '找不到'), t('your payment.', 'tu pago.', '你的付款。'));
+    $('lead').textContent = t('Open this page from the link the payment took you to, or contact us with your payment receipt.', 'Abre esta página desde el enlace al que te llevó el pago, o escríbenos con el comprobante de tu pago.', '请从付款后跳转的链接打开本页，或带上付款凭证联系我们。');
+  };
+  const notPaid = () => {
+    $('pay').hidden = true;
+    title(t('The payment', 'El pago', '付款'), t("didn't go through.", 'no se completó.', '未完成。'));
+    $('lead').innerHTML = t('Nothing was unlocked. You can <a href="../#pricing" style="color:inherit">try again</a>.', 'No se habilitó la descarga. Puedes <a href="../#pricing" style="color:inherit">intentarlo de nuevo</a>.', '下载未解锁。你可以<a href="../#pricing" style="color:inherit">重试</a>。');
+  };
+
+  // The payment page sends the buyer back here with ?order=o... (and sometimes its own payment
+  // number in NP_id). Remember both so this page works again later.
+  const okOrder = v => /^o[a-f0-9]{32}$/.test(v || ''), okNp = v => /^\d{4,20}$/.test(v || '');
+  const okPay = v => /^pay_[A-Za-z0-9]+$/.test(v || '');
+  let order = q.get('order') || '', np = q.get('NP_id') || '';
+  // purchases made on Whop came back with ?payment_id=pay_...&status=success
+  let pay = q.get('payment_id') || q.get('payment') || '';
+  const fresh = okOrder(order) || okPay(pay);
+  try {
+    if (okOrder(order)) { localStorage.setItem('order_' + PRODUCT, order); if (okNp(np)) localStorage.setItem('np_' + PRODUCT, np); else localStorage.removeItem('np_' + PRODUCT); }
+    else if (okPay(pay)) localStorage.setItem('pay_' + PRODUCT, pay);
+    else {
+      order = localStorage.getItem('order_' + PRODUCT) || ''; np = localStorage.getItem('np_' + PRODUCT) || '';
+      pay = localStorage.getItem('pay_' + PRODUCT) || '';
+    }
+  } catch (e) {}
+
+  if (!okOrder(order)) {
+    if (q.get('status') && q.get('status') !== 'success') return notPaid();
+    if (!okPay(pay)) { badge(); return notFound(); }
+    return ready(API + '/download?product=' + PRODUCT + '&payment_id=' + encodeURIComponent(pay) + '&device=' + dev, fresh);
+  }
+
+  // A card purchase is paid in another tab; the /buy/ page left its address here
+  let payUrl = '';
+  try { const v = (localStorage.getItem('payurl_' + PRODUCT) || '').split(' '); if (v[0] === order) { const h = new URL(v[1]); if (h.protocol === 'https:' && (h.origin === API || /(^|\.)(digistore24\.com|checkout-ds24\.com|talo\.com\.ar|nowpayments\.io)$/.test(h.hostname))) payUrl = v[1]; } } catch (e) {}
+
+  // Ask the download server until the payment is confirmed: crypto and card payments can take
+  // a few minutes. Quick checks at first, slower later, for about an hour in all.
+  const tail = 'order=' + order + (okNp(np) ? '&NP_id=' + np : '');
+  const dlUrl = API + '/download?product=' + PRODUCT + '&' + tail + '&device=' + dev;
+  let tries = 0, waited = false;
+  const check = async () => {
+    let state = 'waiting', price = 0, via = '';
+    try { const r = await fetch(API + '/status?' + tail, { cache: 'no-store' }); const j = await r.json(); state = j.state || 'waiting'; price = +j.price || 0; via = j.via || ''; } catch (e) {}
+    if (state === 'paid') {
+      if (via === 'digistore') {
+        $('debit').textContent = t('The debit will be performed by Digistore24.com. Your card statement will show a charge from Digistore24.', 'El cobro lo realiza Digistore24.com. En el resumen de tu tarjeta verás un cargo de Digistore24.', '款项由 Digistore24.com 收取。你的银行卡账单上会显示 Digistore24 的扣款。');
+        $('debit').hidden = false;
+        badge();
+      }
+      try {
+        if (window.fbq && !localStorage.getItem('px_' + order)) {
+          fbq('track', 'Purchase', { value: price, currency: 'USD', content_name: 'Blackjack Live Card Counter' }, { eventID: order });
+          localStorage.setItem('px_' + order, '1');
+        }
+      } catch (e) {}
+      return ready(dlUrl, fresh || waited);
+    }
+    if (state === 'unknown') return notFound();
+    if (state === 'failed' || state === 'refunded') return notPaid();
+    if (!waited) {
+      waited = true;
+      if (payUrl) {
+        title(t('Waiting for', 'Esperando', '正在等待'), t('your payment.', 'tu pago.', '你的付款。'));
+        $('lead').textContent = t('Pay on the payment page and leave this tab open: the download starts here by itself, a few minutes after you pay.', 'Paga en la página de pago y deja esta pestaña abierta: la descarga empieza aquí sola, unos minutos después de pagar.', '请在付款页面完成付款，并保留本标签页：付款后几分钟，下载会在这里自动开始。');
+        $('pay').textContent = t('Open the payment page', 'Abrir la página de pago', '打开付款页面');
+        $('pay').href = payUrl; $('pay').hidden = false;
+      } else {
+        title(t('Confirming', 'Confirmando', '正在确认'), t('your payment.', 'tu pago.', '你的付款。'));
+        $('lead').textContent = t('This can take a few minutes. Keep this page open: the download starts by itself.', 'Puede tardar unos minutos. Deja esta página abierta: la descarga empieza sola.', '这可能需要几分钟。请保持本页打开，下载会自动开始。');
+      }
+    }
+    if (++tries > 150) {
+      $('lead').textContent = payUrl ? t('No payment has arrived yet. If you already paid, reload this page in a while: your purchase is safe.', 'Todavía no llegó ningún pago. Si ya pagaste, recarga esta página en un rato: tu compra está a salvo.', '尚未收到付款。如果你已付款，请稍后刷新本页，你的购买是安全的。') : t('This is taking longer than usual. Reload this page in a while: your purchase is safe.', 'Está tardando más de lo normal. Recarga esta página en un rato: tu compra está a salvo.', '所需时间比平时长。请稍后刷新本页，你的购买是安全的。');
+      return;
+    }
+    setTimeout(check, tries < 45 ? 8000 : 30000);
+  };
+  check();
+})();
+</script>
+</body>
+</html>

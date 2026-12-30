@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Buy · Blackjack Live Card Counter</title>
+<link rel="preconnect" href="https://card-counter-download.card-counter-download.workers.dev" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Same felt, type and scale unit as the home page */
+:root{--felt:#0E5A3A;--felt2:#0A4630;--felt3:#147049;--cream:#F7F4EC;--ink:#0F1110;--mint:#5BE3A4;--warn:#FFB4A6;
+  --u:calc(min(100vw, 2000px) / 1600);--pad:clamp(18px,3vw,60px);--ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Helvetica Neue",Helvetica,"Inter Tight",Arial,sans-serif;--trk:calc(-.035em + 1.2px)}
+html[lang=zh]{--trk:.02em}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--felt)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;font-family:var(--font);line-height:1.45;color:var(--cream);
+  background:radial-gradient(120% 95% at 50% 115%,var(--felt3),var(--felt) 55%,var(--felt2)) fixed;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.nav{flex:none;height:max(56px,calc(72 * var(--u)));padding:0 var(--pad);display:flex;align-items:center;gap:20px;border-bottom:1px solid rgba(247,244,236,.3)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.01em;white-space:nowrap;text-decoration:none}
+.brand i{font-style:normal;font-size:22px;line-height:1}
+.back{margin-left:auto;font-weight:800;text-transform:uppercase;font-size:clamp(12px,calc(15 * var(--u)),17px);letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.back:hover{text-decoration:underline;text-underline-offset:5px}
+main{flex:1;display:grid;place-items:center;padding:clamp(36px,calc(64 * var(--u)),96px) var(--pad)}
+.title{font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:var(--trk)}
+.title span{display:block;text-wrap:balance}
+.title .o{filter:url(#ring)}
+.lead{margin-top:clamp(16px,calc(26 * var(--u)),34px);font-size:clamp(16px,calc(22 * var(--u)),25px);font-weight:500;text-wrap:pretty}
+.lead a{text-underline-offset:4px}
+.btn{position:relative;display:inline-flex;align-items:center;height:var(--bh);padding:0 calc(var(--bh) + 12px) 0 clamp(22px,calc(28 * var(--u)),34px);border-radius:999px;background:var(--cream);color:var(--ink);
+  font-weight:900;font-size:clamp(16px,calc(18 * var(--u)),21px);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;text-decoration:none;transition:transform .4s var(--ease),opacity .2s;--bh:clamp(54px,calc(62 * var(--u)),74px)}
+.btn .ab{position:absolute;right:6px;top:6px;bottom:6px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--cream);transition:transform .45s var(--ease)}
+.btn .ab svg{width:38%;height:38%}
+.btn:hover{transform:translateY(-2px)}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true] .ab svg{display:none}
+.btn[aria-busy=true] .ab::after{content:"";width:42%;aspect-ratio:1;border-radius:50%;border:2.5px solid rgba(247,244,236,.3);border-top-color:var(--cream);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.small{font-size:clamp(13px,calc(15 * var(--u)),17px);color:rgba(247,244,236,.8);text-wrap:pretty}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn[aria-busy=true] .ab::after{animation-duration:2.4s}}
+.wrap{width:min(100%,max(720px,calc(1100 * var(--u))));text-align:center}
+.title{font-size:clamp(40px,calc(112 * var(--u)),150px)}
+.lead{margin-left:auto;margin-right:auto;max-width:34em}
+.opts{margin:clamp(24px,calc(38 * var(--u)),48px) auto 0;display:grid;gap:12px;max-width:calc(max(340px,620 * var(--u)))}
+.opt{display:block;width:100%;padding:clamp(16px,calc(22 * var(--u)),28px) clamp(18px,calc(26 * var(--u)),32px);border-radius:clamp(12px,calc(16 * var(--u)),20px);background:var(--ink);color:var(--cream);text-align:left;border:1.5px solid rgba(247,244,236,.16);transition:border-color .2s,transform .4s var(--ease)}
+.opt:hover{border-color:var(--mint);transform:translateY(-2px)}
+.opt b{display:flex;justify-content:space-between;gap:16px;font-weight:900;font-size:clamp(17px,calc(21 * var(--u)),25px)}
+.opt span{display:block;margin-top:4px;font-size:clamp(14px,calc(16 * var(--u)),18px);font-weight:400;color:rgba(247,244,236,.72)}
+.opt[aria-busy=true]{opacity:.6;cursor:progress}
+.opts.solo{display:block;max-width:none}
+.msg,.err{font-size:clamp(14px,calc(16 * var(--u)),18px);color:var(--warn)}
+.msg{margin-top:clamp(16px,calc(22 * var(--u)),28px)}
+form{margin:clamp(24px,calc(38 * var(--u)),48px) auto 0;max-width:calc(max(340px,560 * var(--u)));padding:clamp(20px,calc(28 * var(--u)),36px);border-radius:clamp(14px,calc(20 * var(--u)),26px);background:var(--ink);text-align:left}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+input{display:block;width:100%;height:52px;padding:0 14px;border-radius:10px;border:1.5px solid #3A3F3C;background:#181B19;color:var(--cream);font:inherit}
+input::placeholder{color:#7C837F}
+input:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-color:var(--mint)}
+input[aria-invalid=true]{border-color:var(--warn)}
+.hint{font-size:14px;color:#B4BBB6;margin-top:8px}
+.err{margin-top:8px;min-height:22px}
+form button{display:block;width:100%;height:56px;margin-top:10px;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:900}
+form button[aria-busy=true]{opacity:.6;cursor:progress}
+.wrap > .small{margin:clamp(22px,calc(32 * var(--u)),40px) auto 0;max-width:46em}
+@media (max-width:700px){.title{font-size:7.4vw}}
+@media (max-width:560px){.back{display:none}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2394517108026020');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs><filter id="ring" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="2" result="core"/><feComposite in="SourceGraphic" in2="core" operator="out"/></filter></defs></svg>
+<header class="nav"><a class="brand" href="../"><i>♠</i>Blackjack Live Card Counter</a><a class="back" id="back" href="../">Back to the site</a></header>
+<main>
+<div class="wrap">
+  <h1 class="title" id="title"><span id="t1">One payment.</span><span class="o" id="t2">No subscription.</span></h1>
+  <p class="lead" id="lead">&nbsp;</p>
+  <div class="opts" id="opts" hidden></div>
+  <p class="msg" id="msg" role="alert" hidden></p>
+  <form id="f" novalidate hidden>
+    <label for="email" id="lbl">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="name@example.com" aria-describedby="hint err" required>
+    <p class="hint" id="hint">The payment page asks for it. We don't keep it.</p>
+    <p class="err" id="err" role="alert"></p>
+    <button id="go" type="submit">Pay by card</button>
+  </form>
+  <p class="small" id="foot">&nbsp;</p>
+</div>
+</main>
+<script>
+(() => {
+  const API = "https://card-counter-download.card-counter-download.workers.dev", PRODUCT = "bj";
+  const q = new URLSearchParams(location.search);
+  const LANGS = ['en', 'es', 'zh'];
+  let lang = q.get('lang');
+  if (!LANGS.includes(lang)) { try { lang = localStorage.getItem('lang'); } catch (e) {} }
+  if (!LANGS.includes(lang)) { const n = (navigator.language || '').toLowerCase(); lang = n.startsWith('es') ? 'es' : n.startsWith('zh') ? 'zh' : 'en'; }
+  const t = (en, es, zh) => lang === 'es' ? es : lang === 'zh' ? zh : en;
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = lang;
+  const PAY = t('Pay by card', 'Pagar con tarjeta', '银行卡付款');
+  let PAY_PRICE = '';
+  const FOOT_TAB = t(
+    'The payment page opens in a new tab. Leave this one open: your download starts here once the payment is confirmed. Windows 10/11.',
+    'La página de pago se abre en otra pestaña. Deja esta abierta: tu descarga empieza aquí cuando se confirme el pago. Windows 10/11.',
+    '付款页面会在新标签页打开。请保留本页：付款确认后，下载会在这里开始。Windows 10/11。');
+  const FOOT_BACK = t(
+    'After you pay, you come back to this site and your download starts by itself. Windows 10/11.',
+    'Después de pagar vuelves a este sitio y tu descarga empieza sola. Windows 10/11.',
+    '付款后你会回到本网站，下载会自动开始。Windows 10/11。');
+  const FAILED = t("The payment page didn't open. Nothing was charged. Try again in a minute.", 'La página de pago no se abrió. No se cobró nada. Prueba de nuevo en un minuto.', '付款页面未能打开。没有扣款。请一分钟后再试。');
+  const BY_CARD = usd => t(`One payment of $${usd} by card. No subscription.`, `Un solo pago de ${usd} dólares con tarjeta. Sin suscripción.`, `银行卡一次性付款 ${usd} 美元。无订阅。`);
+  document.title = t('Buy', 'Comprar', '购买') + ' · Blackjack Live Card Counter';
+  $('t1').textContent = t('One payment.', 'Un solo pago.', '一次性付款。');
+  $('t2').textContent = t('No subscription.', 'Sin suscripción.', '无订阅。');
+  $('back').textContent = t('Back to the site', 'Volver al sitio', '返回网站');
+  $('lbl').textContent = t('Your email', 'Tu correo', '你的邮箱');
+  $('email').placeholder = t('name@example.com', 'nombre@ejemplo.com', 'name@example.com');
+  $('hint').textContent = t("The payment page asks for it. We don't keep it.", 'Lo pide la página de pago. No lo guardamos.', '付款页面需要它。我们不会保存。');
+  $('go').textContent = PAY;
+
+  const okOrder = v => /^o[a-f0-9]{32}$/.test(v || '');
+  // payment pages we send buyers to: our own server's, Talo's and NOWPayments'
+  const okPayUrl = u => { try { const h = new URL(u); return h.protocol === 'https:' && (h.origin === API || /(^|\.)(digistore24\.com|checkout-ds24\.com|talo\.com\.ar|nowpayments\.io)$/.test(h.hostname)); } catch (e) { return false; } };
+  const remember = j => {
+    try {
+      localStorage.setItem('order_' + PRODUCT, j.order); localStorage.setItem('np_' + PRODUCT, '');
+      localStorage.setItem('payurl_' + PRODUCT, j.order + ' ' + j.pay_url);
+    } catch (x) {}
+    try { if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: 'Blackjack Live Card Counter' }); } catch (x) {}
+  };
+  const create = async extra => {
+    let r = null, j = null;
+    try {
+      r = await fetch(API + '/buy?product=' + PRODUCT + '&lang=' + lang + '&json=1' + extra, { cache: 'no-store' });
+      j = await r.json();
+    } catch (x) { j = null; }
+    const ok = !!(r && r.ok && j && okOrder(j.order) && okPayUrl(j.pay_url));
+    return { ok, badEmail: !!(r && r.status === 400 && j && j.error === 'email'), j };
+  };
+
+  // Transfer and crypto are paid on the payment service's own page, in this tab; it sends
+  // the buyer back to /thanks/ afterwards.
+  const peso = n => '$ ' + new Intl.NumberFormat('es-AR').format(n);
+  const option = (method, name, price, note) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.dataset.method = method;
+    const top = document.createElement('b'), l = document.createElement('i'), p = document.createElement('i'), sub = document.createElement('span');
+    l.style.fontStyle = p.style.fontStyle = 'normal'; p.style.whiteSpace = 'nowrap';
+    l.textContent = name; p.textContent = price; sub.textContent = note;
+    top.append(l, p); b.append(top, sub);
+    b.addEventListener('click', async () => {
+      if (b.getAttribute('aria-busy') === 'true') return;
+      $('msg').hidden = true; b.setAttribute('aria-busy', 'true');
+      const { ok, j } = await create('&method=' + method);
+      if (!ok) { b.setAttribute('aria-busy', 'false'); $('msg').textContent = FAILED; $('msg').hidden = false; return; }
+      remember(j);
+      location.href = j.pay_url;
+    });
+    return b;
+  };
+
+  // Asked for right away, next to /info below: when card through the reseller turns out to be
+  // the only way to pay, its order form opens without a second wait. Unused otherwise.
+  const early = create('&method=card');
+  const ARROW = '<span class="ab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+  // The price and the ways to pay come from the download server, so they are written in one place.
+  fetch(API + '/info?product=' + PRODUCT, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('info ' + r.status); return r.json(); }).then(j => {
+    const usd = +j.price > 0 ? +j.price : 0, m = Array.isArray(j.methods) ? j.methods : null;
+    if (!m) { // an older server: one service only
+      if (j.email === false) return location.replace(API + '/buy?product=' + PRODUCT + '&lang=' + lang);
+      if (usd) $('lead').textContent = BY_CARD(usd);
+      $('f').hidden = false; $('foot').innerHTML = FOOT_TAB; return;
+    }
+    const box = $('opts');
+    const cardForm = m.includes('card') && j.email !== false; // a card service that asks for the email first
+    if (m.includes('card') && !cardForm) box.append(option('card',
+      t('Card or PayPal', 'Tarjeta o PayPal', '银行卡或 PayPal'), usd ? usd + ' USD' : '',
+      t('Debit and credit cards from any country. You pay on Digistore24, our reseller.', 'Tarjetas de débito y crédito de cualquier país. Pagas en Digistore24, nuestro revendedor.', '任何国家的借记卡和信用卡。在我们的经销商 Digistore24 付款。')));
+    if (m.includes('transfer') && +j.ars > 0) box.append(option('transfer',
+      t('Bank transfer, Argentina', 'Transferencia', '银行转账（阿根廷）'), peso(+j.ars),
+      t('From Mercado Pago or any Argentine bank or wallet. Confirmed in seconds.', 'Desde Mercado Pago o cualquier banco o billetera de Argentina. Se confirma en segundos.', '通过 Mercado Pago 或任何阿根廷银行、钱包转账。几秒内确认。')));
+    if (m.includes('crypto')) box.append(option('crypto',
+      t('Crypto', 'Cripto', '加密货币'), usd ? usd + ' USD' : '',
+      t('USDT, Bitcoin and others, from any country. Confirmed in a few minutes.', 'USDT, Bitcoin y otras, desde cualquier país. Se confirma en unos minutos.', 'USDT、比特币等，任何国家均可。几分钟内确认。')));
+    const some = box.children.length > 0;
+    // Card through the reseller is the only way to pay: open its order form right away. The
+    // button stays for when that fails. replace() keeps Back going to the site, not here.
+    if (box.children.length === 1 && m.length === 1 && m[0] === 'card' && !cardForm) {
+      const GO = t('Go to checkout', 'Ir al pago', '前往付款'), OPENING = t('Opening checkout…', 'Abriendo el pago…', '正在打开付款页面…');
+      const only = document.createElement('button');
+      only.type = 'button'; only.className = 'btn'; only.dataset.method = 'card';
+      const label = document.createElement('span');
+      only.append(label); only.insertAdjacentHTML('beforeend', ARROW);
+      const open = async first => {
+        if (only.getAttribute('aria-busy') === 'true') return;
+        $('msg').hidden = true; only.setAttribute('aria-busy', 'true'); label.textContent = OPENING;
+        const { ok, j } = await (first || create('&method=card'));
+        if (!ok) { only.setAttribute('aria-busy', 'false'); label.textContent = GO; if (!first) { $('msg').textContent = FAILED; $('msg').hidden = false; } return; }
+        remember(j); location.replace(j.pay_url);
+      };
+      only.addEventListener('click', () => open());
+      box.replaceChildren(only); box.classList.add('solo');
+      $('lead').textContent = t(
+        (usd ? usd + ' USD. ' : '') + 'Card, PayPal or Google Pay, on Digistore24, our reseller.',
+        (usd ? usd + ' USD. ' : '') + 'Tarjeta, PayPal o Google Pay, en Digistore24, nuestro revendedor.',
+        (usd ? usd + ' 美元。' : '') + '银行卡、PayPal 或 Google Pay，在我们的经销商 Digistore24 付款。');
+      open(early);
+    }
+    box.hidden = !some;
+    if (cardForm) {
+      $('f').hidden = false;
+      if (some && usd) { PAY_PRICE = ' · ' + usd + ' USD'; $('go').textContent = PAY + PAY_PRICE; }
+      if (!some && usd) $('lead').textContent = BY_CARD(usd);
+      $('foot').innerHTML = FOOT_TAB;
+    } else $('foot').innerHTML = FOOT_BACK;
+    if (!some && $('f').hidden) { $('msg').textContent = t("Purchases aren't open right now. Try again later.", 'La compra no está disponible en este momento. Prueba más tarde.', '暂时无法购买。请稍后再试。'); $('msg').hidden = false; }
+  }).catch(() => { $('msg').textContent = t("This page couldn't load the ways to pay. Reload it in a minute.", 'No se pudieron cargar las formas de pago. Recarga la página en un minuto.', '无法加载付款方式。请一分钟后刷新。'); $('msg').hidden = false; });
+
+  const email = $('email'), err = $('err'), go = $('go');
+  const valid = () => /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim());
+  const show = msg => { err.textContent = msg; email.setAttribute('aria-invalid', msg ? 'true' : 'false'); };
+  const BAD = t('Write an email like name@example.com.', 'Escribe un correo como nombre@ejemplo.com.', '请填写类似 name@example.com 的邮箱。');
+  let touched = false;
+  email.addEventListener('blur', () => { if (email.value.trim()) { touched = true; show(valid() ? '' : BAD); } });
+  email.addEventListener('input', () => { if (touched && valid()) show(''); });
+
+  let busy = false;
+  $('f').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (busy) return;
+    if (!valid()) { touched = true; show(BAD); email.focus(); return; }
+    show('');
+    // open the tab now, while the click still counts, so the browser doesn't block it
+    let tab = null;
+    try { tab = window.open('', '_blank'); } catch (x) {}
+    busy = true; go.setAttribute('aria-busy', 'true');
+    go.textContent = t('Opening the payment page…', 'Abriendo la página de pago…', '正在打开付款页面…');
+    const fail = msg => {
+      try { if (tab) tab.close(); } catch (x) {}
+      busy = false; go.removeAttribute('aria-busy'); go.textContent = PAY + PAY_PRICE;
+      err.textContent = msg;
+    };
+    const { ok, badEmail, j } = await create('&method=card&email=' + encodeURIComponent(email.value.trim()));
+    if (badEmail) { fail(''); touched = true; show(BAD); email.focus(); return; }
+    if (!ok) return fail(FAILED);
+    remember(j);
+    try { if (tab) { tab.opener = null; tab.location.replace(j.pay_url); } } catch (x) {}
+    location.href = '../thanks/?order=' + j.order + '&lang=' + lang;
+  });
+})();
+</script>
+</body>
+</html>
