@@ -43,16 +43,22 @@
     var q = queue; queue = [];
     for (var i = 0; i < q.length; i++) fire(q[i]);
   }
+  // forget cookies and stored values, on this host and on the domain above it
+  function forget(cookies, stored) {
+    var parts = location.hostname.split('.');
+    for (var n = 0; n < cookies.length; n++) {
+      d.cookie = cookies[n] + '=; Max-Age=0; path=/';
+      for (var i = 0; i < parts.length - 1; i++) d.cookie = cookies[n] + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+    }
+    try { for (var k = 0; k < stored.length; k++) localStorage.removeItem(stored[k]); } catch (e) {}
+  }
   function stop() {
     queue = [];
     if (loaded) { try { w.fbq('consent', 'revoke'); } catch (x) {} }
-    // forget Meta's cookies, on this host and on the domain above it
-    var parts = location.hostname.split('.'), names = ['_fbp', '_fbc'];
-    for (var n = 0; n < names.length; n++) {
-      d.cookie = names[n] + '=; Max-Age=0; path=/';
-      for (var i = 0; i < parts.length - 1; i++) d.cookie = names[n] + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
-    }
+    forget(['_fbp', '_fbc'], ['lastExternalReferrer', 'lastExternalReferrerTime']);
   }
+  // The site used a Whop tracker until December 2026. What it left in returning browsers goes.
+  forget(['_wuid', '_wuid_link'], ['_wuid', '_wuid_link_domain', '_wsc', '_wsc_probed_at', '_wfp']);
 
   // An event for Meta. Sent now, kept until the visitor answers, or dropped. done() runs once it is sent.
   w.px = function (name, params, opts, done) {
