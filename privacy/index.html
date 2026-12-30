@@ -41,6 +41,7 @@ main{flex:1;display:grid;justify-items:center;padding:clamp(36px,calc(64 * var(-
 html[lang=zh] .rows h2{letter-spacing:.06em}
 .rows .txt{display:grid;gap:clamp(10px,calc(14 * var(--u)),18px);max-width:42em;font-size:clamp(16px,calc(19 * var(--u)),23px);line-height:1.5;text-wrap:pretty}
 .rows b{font-weight:800}
+.rows a{overflow-wrap:anywhere}
 .ads{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:clamp(14px,calc(18 * var(--u)),24px) clamp(16px,calc(22 * var(--u)),28px);border-radius:clamp(12px,calc(16 * var(--u)),20px);background:var(--ink)}
 .ads span{font-weight:700}
 .ads button{margin-left:auto;min-height:44px;padding:0 1.2em;border-radius:10px;background:var(--cream);color:var(--ink);font-weight:800}
@@ -101,7 +102,7 @@ html[lang=zh] .rows h2{letter-spacing:.06em}
       <h2 id="h-you">Your choices</h2>
       <div class="txt" id="x-you">
         <p>Clearing this site's data in your browser removes everything it stored there.</p>
-        <p>For the data of your purchase, or for a refund, use the support contact on your Digistore24 receipt or write to Digistore24.</p>
+        <p>To ask about your data or your purchase, write to <a href="mailto:blackjackcardcounter@proton.me">blackjackcardcounter@proton.me</a>. Refunds are handled by Digistore24.</p>
         <p>If you are in the EU or the UK you can ask to see, correct or delete your data, and you can complain to your data protection authority.</p>
         <p>This site and the program are for adults, 18 or older.</p>
       </div>
@@ -122,6 +123,7 @@ html[lang=zh] .rows h2{letter-spacing:.06em}
   document.documentElement.lang = lang;
   $('brand').href = $('back').href = '../?lang=' + lang;
   const DS = '<a href="https://www.digistore24.com/page/privacy" target="_blank" rel="noopener">';
+  const MAIL = '<a href="mailto:blackjackcardcounter@proton.me">blackjackcardcounter@proton.me</a>';
   // English is in the HTML above; these are the same texts in Spanish and Chinese
   const TEXT = {
     es: {
@@ -146,7 +148,7 @@ html[lang=zh] .rows h2{letter-spacing:.06em}
       'x-co': '<p>GitHub aloja este sitio, Cloudflare hace funcionar el servidor de descarga, Google sirve la tipografía y Digistore24 sirve su sello y el formulario de pago. Cada una recibe tu dirección IP cuando tu navegador carga su parte, como en cualquier sitio web.</p>',
       'h-you': 'Tus opciones',
       'x-you': '<p>Si borras los datos de este sitio en tu navegador, se elimina todo lo que guardó ahí.</p>'
-        + '<p>Por los datos de tu compra, o por un reembolso, usa el contacto de soporte de tu recibo de Digistore24 o escribe a Digistore24.</p>'
+        + '<p>Para preguntar por tus datos o por tu compra, escribe a ' + MAIL + '. Los reembolsos los gestiona Digistore24.</p>'
         + '<p>Si estás en la UE o en el Reino Unido puedes pedir ver, corregir o borrar tus datos, y puedes reclamar ante tu autoridad de protección de datos.</p>'
         + '<p>Este sitio y el programa son para mayores de 18 años.</p>',
       upd: 'Actualizado el 30 de diciembre de 2026.'
@@ -173,7 +175,7 @@ html[lang=zh] .rows h2{letter-spacing:.06em}
       'x-co': '<p>GitHub 托管本网站，Cloudflare 运行下载服务器，Google 提供字体，Digistore24 提供其认证标志和付款表单。当你的浏览器加载各自的内容时，它们都会收到你的 IP 地址，与访问任何网站时一样。</p>',
       'h-you': '你的选择',
       'x-you': '<p>在浏览器中清除本网站的数据，即可删除它保存的全部内容。</p>'
-        + '<p>如需了解购买数据或申请退款，请使用 Digistore24 收据上的客服联系方式，或直接联系 Digistore24。</p>'
+        + '<p>如需咨询你的数据或购买，请写信至 ' + MAIL + '。退款由 Digistore24 处理。</p>'
         + '<p>如果你在欧盟或英国，你可以要求查看、更正或删除你的数据，也可以向当地数据保护机构投诉。</p>'
         + '<p>本网站和本程序仅面向 18 岁及以上的成年人。</p>',
       upd: '更新于 2026 年 12 月 30 日。'
