@@ -59,6 +59,8 @@ main{flex:1;display:grid;place-items:center;padding:clamp(36px,calc(64 * var(--u
 .steps li{counter-increment:s;position:relative;padding-left:2.1em;font-size:clamp(15px,calc(19 * var(--u)),22px);line-height:1.4}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-.08em;font-weight:900;font-size:1.45em;line-height:1.1;color:var(--mint)}
 .steps b{font-weight:800}
+.other{margin-top:clamp(16px,calc(24 * var(--u)),30px);font-size:clamp(13px,calc(15 * var(--u)),17px);color:rgba(247,244,236,.8)}
+.other a{text-underline-offset:4px}
 code{font-family:ui-monospace,Consolas,monospace;font-size:.86em;background:rgba(247,244,236,.12);padding:2px 7px;border-radius:5px;overflow-wrap:anywhere}
 @media (min-width:1000px){.grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 @media (max-width:700px){.title{font-size:8vw}}
@@ -86,7 +88,7 @@ px('Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter
       <a class="pay" id="pay" href="#" target="_blank" rel="noopener" hidden>Open the payment page</a>
     </div>
     <p class="small" id="debit" hidden>The debit will be performed by Digistore24.com.</p>
-    <p class="small" id="foot">Your purchase is linked to this browser: bookmark this page to download again here (up to 5 times). Windows 10/11.</p>
+    <p class="small" id="foot">Your purchase is linked to this browser: bookmark this page to download again here (up to 5 times). For Windows 10/11 and Mac.</p>
   </section>
   <section class="steps">
     <h2 id="sh">How to install</h2>
@@ -96,6 +98,7 @@ px('Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter
       <li>The first time it installs what it needs: a couple of minutes, with internet. After that it opens right away.</li>
       <li>If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.</li>
     </ol>
+    <p class="other"><a href="#" id="os">On a Mac? See the Mac steps</a></p>
   </section>
 </div>
 </main>
@@ -114,23 +117,58 @@ px('Purchase',{value:10,currency:'USD',content_name:'Blackjack Live Card Counter
   const title = (a, b) => { $('t1').textContent = a; $('t2').textContent = b || ''; $('t2').hidden = !b; };
   title(t('One moment…', 'Un momento…', '请稍候…'));
   $('back').textContent = t('Back to the site', 'Volver al sitio', '返回网站');
-  if (lang === 'es') {
-    $('dltxt').textContent = 'Descargar el software';
-    $('sh').textContent = 'Cómo instalar';
-    $('sl').innerHTML = '<li>Haz clic derecho en el zip descargado y elige <b>Extraer todo</b>.</li>'
-      + '<li>Abre la carpeta y haz doble clic en <code>Launch Blackjack Card Counter.bat</code>.</li>'
-      + '<li>La primera vez instala lo necesario: un par de minutos, con internet. Después abre al instante.</li>'
-      + '<li>Si Windows muestra “Windows protegió su PC”, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.</li>';
-    $('foot').innerHTML = 'Tu compra queda vinculada a este navegador: guarda esta página en favoritos para volver a descargar aquí (hasta 5 veces). Windows 10/11.';
-  } else if (lang === 'zh') {
-    $('dltxt').textContent = '下载软件';
-    $('sh').textContent = '安装方法';
-    $('sl').innerHTML = '<li>右键点击下载的 zip，选择<b>全部解压缩</b>。</li>'
-      + '<li>打开文件夹，双击 <code>Launch Blackjack Card Counter.bat</code>。</li>'
-      + '<li>首次运行会安装所需组件：需要几分钟并联网。之后即可直接打开。</li>'
-      + '<li>如果 Windows 显示“Windows 已保护你的电脑”，请点击<b>更多信息</b>，然后点击<b>仍要运行</b>。</li>';
-    $('foot').innerHTML = '你的购买已绑定到此浏览器：将本页加入书签，即可在这里再次下载（最多 5 次）。Windows 10/11。';
-  }
+  $('dltxt').textContent = t('Download the software', 'Descargar el software', '下载软件');
+  $('foot').textContent = t(
+    'Your purchase is linked to this browser: bookmark this page to download again here (up to 5 times). For Windows 10/11 and Mac.',
+    'Tu compra queda vinculada a este navegador: guarda esta página en favoritos para volver a descargar aquí (hasta 5 veces). Para Windows 10/11 y Mac.',
+    '你的购买已绑定到此浏览器：将本页加入书签，即可在这里再次下载（最多 5 次）。适用于 Windows 10/11 和 Mac。');
+  // the same zip has a launcher for Windows and one for Mac: show the steps of the computer in use, with a link to the others
+  const STEPS = {
+    win: t([
+      'Right-click the downloaded zip and choose <b>Extract All</b>.',
+      'Open the folder and double-click <code>Launch Blackjack Card Counter.bat</code>.',
+      'The first time it installs what it needs: a couple of minutes, with internet. After that it opens right away.',
+      'If Windows shows “Windows protected your PC”, click <b>More info</b> and then <b>Run anyway</b>.'
+    ], [
+      'Haz clic derecho en el zip descargado y elige <b>Extraer todo</b>.',
+      'Abre la carpeta y haz doble clic en <code>Launch Blackjack Card Counter.bat</code>.',
+      'La primera vez instala lo necesario: un par de minutos, con internet. Después abre al instante.',
+      'Si Windows muestra “Windows protegió su PC”, haz clic en <b>Más información</b> y luego en <b>Ejecutar de todas formas</b>.'
+    ], [
+      '右键点击下载的 zip，选择<b>全部解压缩</b>。',
+      '打开文件夹，双击 <code>Launch Blackjack Card Counter.bat</code>。',
+      '首次运行会安装所需组件：需要几分钟并联网。之后即可直接打开。',
+      '如果 Windows 显示“Windows 已保护你的电脑”，请点击<b>更多信息</b>，然后点击<b>仍要运行</b>。'
+    ]),
+    mac: t([
+      'Double-click the downloaded zip to unzip it.',
+      'Open the folder and double-click <code>Launch Blackjack Card Counter (Mac).command</code>.',
+      'macOS blocks it the first time. Close that message, open <b>System Settings</b>, go to <b>Privacy &amp; Security</b> and click <b>Open Anyway</b>.',
+      'The first time it installs what it needs: a couple of minutes, with internet. After that it opens right away.',
+      'To read the table, turn on <b>Terminal</b> in Privacy &amp; Security, under <b>Screen &amp; System Audio Recording</b>, and open the app again.'
+    ], [
+      'Haz doble clic en el zip descargado para descomprimirlo.',
+      'Abre la carpeta y haz doble clic en <code>Launch Blackjack Card Counter (Mac).command</code>.',
+      'macOS lo bloquea la primera vez. Cierra ese mensaje, abre <b>Configuración del Sistema</b>, entra en <b>Privacidad y seguridad</b> y haz clic en <b>Abrir igualmente</b>.',
+      'La primera vez instala lo necesario: un par de minutos, con internet. Después abre al instante.',
+      'Para leer la mesa, activa <b>Terminal</b> en Privacidad y seguridad, dentro de <b>Grabación de pantalla y audio del sistema</b>, y abre la app de nuevo.'
+    ], [
+      '双击下载的 zip 进行解压。',
+      '打开文件夹，双击 <code>Launch Blackjack Card Counter (Mac).command</code>。',
+      '首次打开时 macOS 会阻止它。关闭该提示，打开<b>系统设置</b>，进入<b>隐私与安全</b>，点击<b>仍要打开</b>。',
+      '首次运行会安装所需组件：需要几分钟并联网。之后即可直接打开。',
+      '要读取牌桌，请在“隐私与安全”的<b>录屏与系统录音</b>中打开<b>终端</b>，然后重新打开应用。'
+    ])
+  };
+  const ua = navigator.userAgent || '';
+  let os = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad|iPod/.test(ua) && !(navigator.maxTouchPoints > 1) ? 'mac' : 'win';
+  const steps = () => {
+    $('sh').textContent = os === 'mac' ? t('How to install on a Mac', 'Cómo instalar en una Mac', '在 Mac 上的安装方法') : t('How to install on Windows', 'Cómo instalar en Windows', '在 Windows 上的安装方法');
+    $('sl').innerHTML = STEPS[os].map(x => '<li>' + x + '</li>').join('');
+    $('os').textContent = os === 'mac' ? t('On Windows? See the Windows steps', '¿Usas Windows? Mira los pasos para Windows', '用 Windows？查看 Windows 的步骤') : t('On a Mac? See the Mac steps', '¿Usas una Mac? Mira los pasos para Mac', '用 Mac？查看 Mac 的步骤');
+  };
+  $('os').addEventListener('click', e => { e.preventDefault(); os = os === 'mac' ? 'win' : 'mac'; steps(); });
+  steps();
   // a private random id for this browser: the first download locks the purchase to it,
   // so a copied link doesn't work anywhere else
   const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, '0')).join('');

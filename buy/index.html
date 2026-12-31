@@ -110,13 +110,13 @@ form button[aria-busy=true]{opacity:.6;cursor:progress}
   const PAY = t('Pay by card', 'Pagar con tarjeta', '银行卡付款');
   let PAY_PRICE = '';
   const FOOT_TAB = t(
-    'The payment page opens in a new tab. Leave this one open: your download starts here once the payment is confirmed. Windows 10/11.',
-    'La página de pago se abre en otra pestaña. Deja esta abierta: tu descarga empieza aquí cuando se confirme el pago. Windows 10/11.',
-    '付款页面会在新标签页打开。请保留本页：付款确认后，下载会在这里开始。Windows 10/11。');
+    'The payment page opens in a new tab. Leave this one open: your download starts here once the payment is confirmed. For Windows 10/11 and Mac.',
+    'La página de pago se abre en otra pestaña. Deja esta abierta: tu descarga empieza aquí cuando se confirme el pago. Para Windows 10/11 y Mac.',
+    '付款页面会在新标签页打开。请保留本页：付款确认后，下载会在这里开始。适用于 Windows 10/11 和 Mac。');
   const FOOT_BACK = t(
-    'After you pay, you come back to this site and your download starts by itself. Windows 10/11.',
-    'Después de pagar vuelves a este sitio y tu descarga empieza sola. Windows 10/11.',
-    '付款后你会回到本网站，下载会自动开始。Windows 10/11。');
+    'After you pay, you come back to this site and your download starts by itself. For Windows 10/11 and Mac.',
+    'Después de pagar vuelves a este sitio y tu descarga empieza sola. Para Windows 10/11 y Mac.',
+    '付款后你会回到本网站，下载会自动开始。适用于 Windows 10/11 和 Mac。');
   const FAILED = t("The payment page didn't open. Nothing was charged. Try again in a minute.", 'La página de pago no se abrió. No se cobró nada. Prueba de nuevo en un minuto.', '付款页面未能打开。没有扣款。请一分钟后再试。');
   const BY_CARD = usd => t(`One payment of $${usd} by card. No subscription.`, `Un solo pago de ${usd} dólares con tarjeta. Sin suscripción.`, `银行卡一次性付款 ${usd} 美元。无订阅。`);
   document.title = t('Buy', 'Comprar', '购买') + ' · Blackjack Live Card Counter';
